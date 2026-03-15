@@ -1,0 +1,338 @@
+table _Measures
+    lineageTag: 3a1b2c4d-0099-0099-0099-000000000001
+
+    column __placeholder
+        dataType: int64
+        lineageTag: 3a1b2c4d-0099-0099-0099-000000000002
+        isHidden: true
+        summarizeBy: none
+        sourceColumn: __placeholder
+
+    measure 'Revenue Total' = SUM(fact_copa_sales_monthly_agg[Revenue])
+        displayFolder: Base Totals
+        formatString: $#,0.00;($#,0.00);$#,0.00
+
+    measure 'COGS Total' = SUM(fact_copa_sales_monthly_agg[COGS])
+        displayFolder: Base Totals
+        formatString: $#,0.00;($#,0.00);$#,0.00
+
+    measure 'Gross Profit Total' = SUM(fact_copa_sales_monthly_agg[GrossProfit])
+        displayFolder: Base Totals
+        formatString: $#,0.00;($#,0.00);$#,0.00
+
+    measure 'Net Revenue Total' = SUM(fact_copa_sales_monthly_agg[NetRevenue])
+        displayFolder: Base Totals
+        formatString: $#,0.00;($#,0.00);$#,0.00
+
+    measure 'Discount Total' = SUM(fact_copa_sales_monthly_agg[Discount])
+        displayFolder: Base Totals
+        formatString: $#,0.00;($#,0.00);$#,0.00
+
+    measure 'Surcharge Total' = SUM(fact_copa_sales_monthly_agg[Surcharge])
+        displayFolder: Base Totals
+        formatString: $#,0.00;($#,0.00);$#,0.00
+
+    measure 'Variance Total' = SUM(fact_copa_sales_monthly_agg[Variance])
+        displayFolder: Base Totals
+        formatString: $#,0.00;($#,0.00);$#,0.00
+
+    measure 'Quantity Total' = SUM(fact_copa_sales_monthly_agg[Quantity])
+        displayFolder: Base Totals
+        formatString: #,0.000
+
+    measure 'Transaction Count Total' = SUM(fact_copa_sales_monthly_agg[TransactionCount])
+        displayFolder: Base Totals
+        formatString: #,0
+
+    measure 'Gross Profit %' = DIVIDE([Gross Profit Total], [Revenue Total])
+        displayFolder: Ratio Measures
+        formatString: 0.00%
+
+    measure 'Net Revenue %' = DIVIDE([Net Revenue Total], [Revenue Total])
+        displayFolder: Ratio Measures
+        formatString: 0.00%
+
+    measure 'COGS %' = DIVIDE([COGS Total], [Revenue Total])
+        displayFolder: Ratio Measures
+        formatString: 0.00%
+
+    measure 'Discount Rate %' = DIVIDE([Discount Total], [Revenue Total])
+        displayFolder: Ratio Measures
+        formatString: 0.00%
+
+    measure 'Revenue YTD' =
+            CALCULATE(
+                [Revenue Total],
+                FILTER(
+                    ALL(dim_fiscal_calendar[FiscalYear], dim_fiscal_calendar[FiscalPeriod]),
+                    dim_fiscal_calendar[FiscalYear] = MAX(dim_fiscal_calendar[FiscalYear]) &&
+                    dim_fiscal_calendar[FiscalPeriod] <= MAX(dim_fiscal_calendar[FiscalPeriod])
+                )
+            )
+        displayFolder: YTD Measures
+        formatString: $#,0.00;($#,0.00);$#,0.00
+
+    measure 'COGS YTD' =
+            CALCULATE(
+                [COGS Total],
+                FILTER(
+                    ALL(dim_fiscal_calendar[FiscalYear], dim_fiscal_calendar[FiscalPeriod]),
+                    dim_fiscal_calendar[FiscalYear] = MAX(dim_fiscal_calendar[FiscalYear]) &&
+                    dim_fiscal_calendar[FiscalPeriod] <= MAX(dim_fiscal_calendar[FiscalPeriod])
+                )
+            )
+        displayFolder: YTD Measures
+        formatString: $#,0.00;($#,0.00);$#,0.00
+
+    measure 'Gross Profit YTD' =
+            CALCULATE(
+                [Gross Profit Total],
+                FILTER(
+                    ALL(dim_fiscal_calendar[FiscalYear], dim_fiscal_calendar[FiscalPeriod]),
+                    dim_fiscal_calendar[FiscalYear] = MAX(dim_fiscal_calendar[FiscalYear]) &&
+                    dim_fiscal_calendar[FiscalPeriod] <= MAX(dim_fiscal_calendar[FiscalPeriod])
+                )
+            )
+        displayFolder: YTD Measures
+        formatString: $#,0.00;($#,0.00);$#,0.00
+
+    measure 'Net Revenue YTD' =
+            CALCULATE(
+                [Net Revenue Total],
+                FILTER(
+                    ALL(dim_fiscal_calendar[FiscalYear], dim_fiscal_calendar[FiscalPeriod]),
+                    dim_fiscal_calendar[FiscalYear] = MAX(dim_fiscal_calendar[FiscalYear]) &&
+                    dim_fiscal_calendar[FiscalPeriod] <= MAX(dim_fiscal_calendar[FiscalPeriod])
+                )
+            )
+        displayFolder: YTD Measures
+        formatString: $#,0.00;($#,0.00);$#,0.00
+
+    measure 'Discount YTD' =
+            CALCULATE(
+                [Discount Total],
+                FILTER(
+                    ALL(dim_fiscal_calendar[FiscalYear], dim_fiscal_calendar[FiscalPeriod]),
+                    dim_fiscal_calendar[FiscalYear] = MAX(dim_fiscal_calendar[FiscalYear]) &&
+                    dim_fiscal_calendar[FiscalPeriod] <= MAX(dim_fiscal_calendar[FiscalPeriod])
+                )
+            )
+        displayFolder: YTD Measures
+        formatString: $#,0.00;($#,0.00);$#,0.00
+
+    measure 'Quantity YTD' =
+            CALCULATE(
+                [Quantity Total],
+                FILTER(
+                    ALL(dim_fiscal_calendar[FiscalYear], dim_fiscal_calendar[FiscalPeriod]),
+                    dim_fiscal_calendar[FiscalYear] = MAX(dim_fiscal_calendar[FiscalYear]) &&
+                    dim_fiscal_calendar[FiscalPeriod] <= MAX(dim_fiscal_calendar[FiscalPeriod])
+                )
+            )
+        displayFolder: YTD Measures
+        formatString: #,0.000
+
+    measure 'Gross Profit % YTD' = DIVIDE([Gross Profit YTD], [Revenue YTD])
+        displayFolder: YTD Measures
+        formatString: 0.00%
+
+    measure 'Revenue PY YTD' =
+            CALCULATE(
+                [Revenue Total],
+                FILTER(
+                    ALL(dim_fiscal_calendar[FiscalYear], dim_fiscal_calendar[FiscalPeriod]),
+                    dim_fiscal_calendar[FiscalYear] = MAX(dim_fiscal_calendar[FiscalYear]) - 1 &&
+                    dim_fiscal_calendar[FiscalPeriod] <= MAX(dim_fiscal_calendar[FiscalPeriod])
+                )
+            )
+        displayFolder: Prior Year
+        formatString: $#,0.00;($#,0.00);$#,0.00
+
+    measure 'Revenue vs PY' = [Revenue YTD] - [Revenue PY YTD]
+        displayFolder: Prior Year
+        formatString: $#,0.00;($#,0.00);$#,0.00
+
+    measure 'Revenue vs PY %' = DIVIDE([Revenue vs PY], [Revenue PY YTD])
+        displayFolder: Prior Year
+        formatString: +0.00%;-0.00%;0.00%
+
+    measure 'COGS PY YTD' =
+            CALCULATE(
+                [COGS Total],
+                FILTER(
+                    ALL(dim_fiscal_calendar[FiscalYear], dim_fiscal_calendar[FiscalPeriod]),
+                    dim_fiscal_calendar[FiscalYear] = MAX(dim_fiscal_calendar[FiscalYear]) - 1 &&
+                    dim_fiscal_calendar[FiscalPeriod] <= MAX(dim_fiscal_calendar[FiscalPeriod])
+                )
+            )
+        displayFolder: Prior Year
+        formatString: $#,0.00;($#,0.00);$#,0.00
+
+    measure 'Gross Profit PY YTD' =
+            CALCULATE(
+                [Gross Profit Total],
+                FILTER(
+                    ALL(dim_fiscal_calendar[FiscalYear], dim_fiscal_calendar[FiscalPeriod]),
+                    dim_fiscal_calendar[FiscalYear] = MAX(dim_fiscal_calendar[FiscalYear]) - 1 &&
+                    dim_fiscal_calendar[FiscalPeriod] <= MAX(dim_fiscal_calendar[FiscalPeriod])
+                )
+            )
+        displayFolder: Prior Year
+        formatString: $#,0.00;($#,0.00);$#,0.00
+
+    measure 'Gross Profit vs PY %' =
+            DIVIDE(
+                [Gross Profit YTD] - [Gross Profit PY YTD],
+                [Gross Profit PY YTD]
+            )
+        displayFolder: Prior Year
+        formatString: +0.00%;-0.00%;0.00%
+
+    measure 'Revenue MTD' =
+            CALCULATE(
+                [Revenue Total],
+                FILTER(
+                    ALL(dim_fiscal_calendar[FiscalYear], dim_fiscal_calendar[FiscalPeriod]),
+                    dim_fiscal_calendar[FiscalYear] = MAX(dim_fiscal_calendar[FiscalYear]) &&
+                    dim_fiscal_calendar[FiscalPeriod] = MAX(dim_fiscal_calendar[FiscalPeriod])
+                )
+            )
+        displayFolder: MTD Measures
+        formatString: $#,0.00;($#,0.00);$#,0.00
+
+    measure 'Gross Profit MTD' =
+            CALCULATE(
+                [Gross Profit Total],
+                FILTER(
+                    ALL(dim_fiscal_calendar[FiscalYear], dim_fiscal_calendar[FiscalPeriod]),
+                    dim_fiscal_calendar[FiscalYear] = MAX(dim_fiscal_calendar[FiscalYear]) &&
+                    dim_fiscal_calendar[FiscalPeriod] = MAX(dim_fiscal_calendar[FiscalPeriod])
+                )
+            )
+        displayFolder: MTD Measures
+        formatString: $#,0.00;($#,0.00);$#,0.00
+
+    measure 'Revenue QTD' =
+            CALCULATE(
+                [Revenue Total],
+                FILTER(
+                    ALL(dim_fiscal_calendar[FiscalYear], dim_fiscal_calendar[FiscalPeriod], dim_fiscal_calendar[FiscalQuarter]),
+                    dim_fiscal_calendar[FiscalYear] = MAX(dim_fiscal_calendar[FiscalYear]) &&
+                    dim_fiscal_calendar[FiscalQuarter] = MAX(dim_fiscal_calendar[FiscalQuarter]) &&
+                    dim_fiscal_calendar[FiscalPeriod] <= MAX(dim_fiscal_calendar[FiscalPeriod])
+                )
+            )
+        displayFolder: MTD Measures
+        formatString: $#,0.00;($#,0.00);$#,0.00
+
+    measure 'Selected Measure 1' =
+            VAR _selection = SELECTEDVALUE(SLS_Measure1[SLS_Measure1], "Revenue YTD")
+            RETURN
+            SWITCH(
+                _selection,
+                "Revenue YTD",        [Revenue YTD],
+                "Revenue PY YTD",     [Revenue PY YTD],
+                "Gross Profit YTD",   [Gross Profit YTD],
+                "Gross Profit % YTD", [Gross Profit % YTD],
+                "Net Revenue YTD",    [Net Revenue YTD],
+                "COGS YTD",           [COGS YTD],
+                "Discount YTD",       [Discount YTD],
+                "Quantity YTD",       [Quantity YTD],
+                "Revenue MTD",        [Revenue MTD],
+                "Revenue vs PY",      [Revenue vs PY %],
+                [Revenue YTD]
+            )
+        displayFolder: Dynamic Selection
+        formatString: #,0.00
+
+    measure 'Selected Measure 2' =
+            VAR _selection = SELECTEDVALUE(SLS_Measure2[SLS_Measure2], "Revenue")
+            RETURN
+            SWITCH(
+                _selection,
+                "Revenue",      [Revenue Total],
+                "Gross Profit", [Gross Profit Total],
+                "COGS",         [COGS Total],
+                "Net Revenue",  [Net Revenue Total],
+                "Discount",     [Discount Total],
+                "Quantity",     [Quantity Total],
+                "Variance",     [Variance Total],
+                "Surcharge",    [Surcharge Total],
+                [Revenue Total]
+            )
+        displayFolder: Dynamic Selection
+        formatString: #,0.00
+
+    measure 'Selected Measure 1 Label' = SELECTEDVALUE(SLS_Measure1[SLS_Measure1], "Revenue YTD")
+        displayFolder: Dynamic Selection
+
+    measure 'Selected Measure 2 Label' = SELECTEDVALUE(SLS_Measure2[SLS_Measure2], "Revenue")
+        displayFolder: Dynamic Selection
+
+    measure 'Revenue (Txn)' = SUM(fact_copa_sales_daily[Revenue])
+        displayFolder: Transaction Detail
+        formatString: $#,0.00;($#,0.00);$#,0.00
+
+    measure 'COGS (Txn)' = SUM(fact_copa_sales_daily[COGS])
+        displayFolder: Transaction Detail
+        formatString: $#,0.00;($#,0.00);$#,0.00
+
+    measure 'Gross Profit (Txn)' = SUM(fact_copa_sales_daily[GrossProfit])
+        displayFolder: Transaction Detail
+        formatString: $#,0.00;($#,0.00);$#,0.00
+
+    measure 'Gross Profit % (Txn)' = DIVIDE([Gross Profit (Txn)], [Revenue (Txn)])
+        displayFolder: Transaction Detail
+        formatString: 0.00%
+
+    measure 'Quantity (Txn)' = SUM(fact_copa_sales_daily[Quantity])
+        displayFolder: Transaction Detail
+        formatString: #,0.000
+
+    measure 'Transaction Count' = COUNTROWS(fact_copa_sales_daily)
+        displayFolder: Transaction Detail
+        formatString: #,0
+
+    measure 'Distinct Customers' =
+            CALCULATE(
+                DISTINCTCOUNT(fact_copa_sales_monthly_agg[CustomerKey]),
+                CROSSFILTER(dim_material[MaterialKey], fact_copa_sales_monthly_agg[MaterialKey], BOTH)
+            )
+        displayFolder: Cross-Filter Examples
+        formatString: #,0
+
+    measure 'Distinct Materials by Customer' =
+            CALCULATE(
+                DISTINCTCOUNT(fact_copa_sales_monthly_agg[MaterialKey]),
+                CROSSFILTER(dim_customer[CustomerKey], fact_copa_sales_monthly_agg[CustomerKey], BOTH)
+            )
+        displayFolder: Cross-Filter Examples
+        formatString: #,0
+
+    measure 'Total Transactions This Year' =
+            CALCULATE(
+                [Transaction Count Total],
+                FILTER(
+                    ALL(dim_fiscal_calendar),
+                    dim_fiscal_calendar[FiscalYear] = YEAR(TODAY())
+                )
+            )
+        displayFolder: KPIs
+        formatString: #,0
+
+    measure 'Revenue Per Transaction' = DIVIDE([Revenue Total], [Transaction Count Total])
+        displayFolder: KPIs
+        formatString: $#,0.00
+
+    measure 'Last Data Refresh' = MAX(fact_copa_sales_monthly_agg[MonthEndDateKey])
+        displayFolder: KPIs
+        formatString: 0
+
+    measure 'DL Mode Indicator' = "Direct Lake Active - " & FORMAT(UTCNOW(), "YYYY-MM-DD HH:MM UTC")
+        displayFolder: KPIs
+
+    partition '_Measures-placeholder' = calculated
+        mode: import
+        source = ROW("__placeholder", 1)
+
+    annotation PBI_Id = 3a1b2c4d-0099-0099-0099-FFFFFFFFFFFF

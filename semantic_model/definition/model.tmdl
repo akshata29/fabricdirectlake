@@ -1,0 +1,5 @@
+model Model
+    culture: en-US
+
+    annotation __PBI_TimeIntelligenceEnabled = 1
+    annotation PBI_QueryOrder = ["dim_fiscal_calendar","dim_company_code","dim_profit_center","dim_sales_org","dim_division","dim_currency_type","dim_record_type","dim_value_type","dim_billing_type","dim_customer","dim_material","dim_plant","dim_reference_txn","dim_reference_doc","dim_account_assignment","fact_copa_sales_monthly_agg","fact_copa_sales_daily","SLS_Measure1","SLS_Measure2","SLS_ParameterCurr","_Measures"]

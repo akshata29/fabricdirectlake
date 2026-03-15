@@ -1,0 +1,559 @@
+table dim_company_code
+    lineageTag: 3a1b2c4d-0010-0010-0010-000000000001
+
+    column CompanyCodeKey
+        dataType: int64
+        lineageTag: 3a1b2c4d-0010-0010-0010-000000000002
+        summarizeBy: none
+        sourceColumn: CompanyCodeKey
+
+    column CompanyCode
+        dataType: string
+        lineageTag: 3a1b2c4d-0010-0010-0010-000000000003
+        summarizeBy: none
+        sourceColumn: CompanyCode
+
+    column CompanyName
+        dataType: string
+        lineageTag: 3a1b2c4d-0010-0010-0010-000000000004
+        summarizeBy: none
+        sourceColumn: CompanyName
+
+    column CompanyNameLong
+        dataType: string
+        lineageTag: 3a1b2c4d-0010-0010-0010-000000000005
+        summarizeBy: none
+        sourceColumn: CompanyNameLong
+
+    column Currency
+        dataType: string
+        lineageTag: 3a1b2c4d-0010-0010-0010-000000000006
+        summarizeBy: none
+        sourceColumn: Currency
+
+    column Country
+        dataType: string
+        lineageTag: 3a1b2c4d-0010-0010-0010-000000000007
+        dataCategory: Country
+        summarizeBy: none
+        sourceColumn: Country
+
+    partition 'dim_company_code-DL' = entity
+        mode: directLake
+        source
+            entityName: dim_company_code
+            schemaName: dbo
+            expressionSource: DatabaseQuery
+
+table dim_profit_center
+    lineageTag: 3a1b2c4d-0011-0011-0011-000000000001
+
+    column ProfitCenterKey
+        dataType: int64
+        lineageTag: 3a1b2c4d-0011-0011-0011-000000000002
+        summarizeBy: none
+        sourceColumn: ProfitCenterKey
+
+    column ProfitCenter
+        dataType: string
+        lineageTag: 3a1b2c4d-0011-0011-0011-000000000003
+        summarizeBy: none
+        sourceColumn: ProfitCenter
+
+    column ProfitCenterDesc
+        dataType: string
+        lineageTag: 3a1b2c4d-0011-0011-0011-000000000004
+        summarizeBy: none
+        sourceColumn: ProfitCenterDesc
+
+    column Region
+        dataType: string
+        lineageTag: 3a1b2c4d-0011-0011-0011-000000000005
+        summarizeBy: none
+        sourceColumn: Region
+
+    column Division
+        dataType: string
+        lineageTag: 3a1b2c4d-0011-0011-0011-000000000006
+        summarizeBy: none
+        sourceColumn: Division
+
+    column Status
+        dataType: string
+        lineageTag: 3a1b2c4d-0011-0011-0011-000000000007
+        summarizeBy: none
+        sourceColumn: Status
+
+    partition 'dim_profit_center-DL' = entity
+        mode: directLake
+        source
+            entityName: dim_profit_center
+            schemaName: dbo
+            expressionSource: DatabaseQuery
+
+table dim_sales_org
+    lineageTag: 3a1b2c4d-0012-0012-0012-000000000001
+
+    column SalesOrgKey
+        dataType: int64
+        lineageTag: 3a1b2c4d-0012-0012-0012-000000000002
+        summarizeBy: none
+        sourceColumn: SalesOrgKey
+
+    column SalesOrg
+        dataType: string
+        lineageTag: 3a1b2c4d-0012-0012-0012-000000000003
+        summarizeBy: none
+        sourceColumn: SalesOrg
+
+    column SalesOrgDesc
+        dataType: string
+        lineageTag: 3a1b2c4d-0012-0012-0012-000000000004
+        summarizeBy: none
+        sourceColumn: SalesOrgDesc
+
+    column SalesOrgDescLong
+        dataType: string
+        lineageTag: 3a1b2c4d-0012-0012-0012-000000000005
+        summarizeBy: none
+        sourceColumn: SalesOrgDescLong
+
+    column Currency
+        dataType: string
+        lineageTag: 3a1b2c4d-0012-0012-0012-000000000006
+        summarizeBy: none
+        sourceColumn: Currency
+
+    column Country
+        dataType: string
+        lineageTag: 3a1b2c4d-0012-0012-0012-000000000007
+        dataCategory: Country
+        summarizeBy: none
+        sourceColumn: Country
+
+    partition 'dim_sales_org-DL' = entity
+        mode: directLake
+        source
+            entityName: dim_sales_org
+            schemaName: dbo
+            expressionSource: DatabaseQuery
+
+table dim_division
+    lineageTag: 3a1b2c4d-0013-0013-0013-000000000001
+
+    column DivisionKey
+        dataType: int64
+        lineageTag: 3a1b2c4d-0013-0013-0013-000000000002
+        summarizeBy: none
+        sourceColumn: DivisionKey
+
+    column Division
+        dataType: string
+        lineageTag: 3a1b2c4d-0013-0013-0013-000000000003
+        summarizeBy: none
+        sourceColumn: Division
+
+    column DivisionDesc
+        dataType: string
+        lineageTag: 3a1b2c4d-0013-0013-0013-000000000004
+        summarizeBy: none
+        sourceColumn: DivisionDesc
+
+    column DivisionDescLong
+        dataType: string
+        lineageTag: 3a1b2c4d-0013-0013-0013-000000000005
+        summarizeBy: none
+        sourceColumn: DivisionDescLong
+
+    partition 'dim_division-DL' = entity
+        mode: directLake
+        source
+            entityName: dim_division
+            schemaName: dbo
+            expressionSource: DatabaseQuery
+
+table dim_currency_type
+    lineageTag: 3a1b2c4d-0014-0014-0014-000000000001
+
+    column CurrencyTypeKey
+        dataType: int64
+        lineageTag: 3a1b2c4d-0014-0014-0014-000000000002
+        summarizeBy: none
+        sourceColumn: CurrencyTypeKey
+
+    column CurrencyType
+        dataType: string
+        lineageTag: 3a1b2c4d-0014-0014-0014-000000000003
+        summarizeBy: none
+        sourceColumn: CurrencyType
+
+    column CurrencyTypeDesc
+        dataType: string
+        lineageTag: 3a1b2c4d-0014-0014-0014-000000000004
+        summarizeBy: none
+        sourceColumn: CurrencyTypeDesc
+
+    column CurrencyTypeDescLong
+        dataType: string
+        lineageTag: 3a1b2c4d-0014-0014-0014-000000000005
+        summarizeBy: none
+        sourceColumn: CurrencyTypeDescLong
+
+    partition 'dim_currency_type-DL' = entity
+        mode: directLake
+        source
+            entityName: dim_currency_type
+            schemaName: dbo
+            expressionSource: DatabaseQuery
+
+table dim_record_type
+    lineageTag: 3a1b2c4d-0015-0015-0015-000000000001
+
+    column RecordTypeKey
+        dataType: int64
+        lineageTag: 3a1b2c4d-0015-0015-0015-000000000002
+        summarizeBy: none
+        sourceColumn: RecordTypeKey
+
+    column RecordType
+        dataType: string
+        lineageTag: 3a1b2c4d-0015-0015-0015-000000000003
+        summarizeBy: none
+        sourceColumn: RecordType
+
+    column RecordTypeDesc
+        dataType: string
+        lineageTag: 3a1b2c4d-0015-0015-0015-000000000004
+        summarizeBy: none
+        sourceColumn: RecordTypeDesc
+
+    partition 'dim_record_type-DL' = entity
+        mode: directLake
+        source
+            entityName: dim_record_type
+            schemaName: dbo
+            expressionSource: DatabaseQuery
+
+table dim_value_type
+    lineageTag: 3a1b2c4d-0016-0016-0016-000000000001
+
+    column ValueTypeKey
+        dataType: int64
+        lineageTag: 3a1b2c4d-0016-0016-0016-000000000002
+        summarizeBy: none
+        sourceColumn: ValueTypeKey
+
+    column ValueType
+        dataType: string
+        lineageTag: 3a1b2c4d-0016-0016-0016-000000000003
+        summarizeBy: none
+        sourceColumn: ValueType
+
+    column ValueTypeDesc
+        dataType: string
+        lineageTag: 3a1b2c4d-0016-0016-0016-000000000004
+        summarizeBy: none
+        sourceColumn: ValueTypeDesc
+
+    partition 'dim_value_type-DL' = entity
+        mode: directLake
+        source
+            entityName: dim_value_type
+            schemaName: dbo
+            expressionSource: DatabaseQuery
+
+table dim_billing_type
+    lineageTag: 3a1b2c4d-0017-0017-0017-000000000001
+
+    column BillingTypeKey
+        dataType: int64
+        lineageTag: 3a1b2c4d-0017-0017-0017-000000000002
+        summarizeBy: none
+        sourceColumn: BillingTypeKey
+
+    column BillingType
+        dataType: string
+        lineageTag: 3a1b2c4d-0017-0017-0017-000000000003
+        summarizeBy: none
+        sourceColumn: BillingType
+
+    column BillingTypeDesc
+        dataType: string
+        lineageTag: 3a1b2c4d-0017-0017-0017-000000000004
+        summarizeBy: none
+        sourceColumn: BillingTypeDesc
+
+    column BillingTypeDescLong
+        dataType: string
+        lineageTag: 3a1b2c4d-0017-0017-0017-000000000005
+        summarizeBy: none
+        sourceColumn: BillingTypeDescLong
+
+    partition 'dim_billing_type-DL' = entity
+        mode: directLake
+        source
+            entityName: dim_billing_type
+            schemaName: dbo
+            expressionSource: DatabaseQuery
+
+table dim_customer
+    lineageTag: 3a1b2c4d-0018-0018-0018-000000000001
+
+    column CustomerKey
+        dataType: int64
+        lineageTag: 3a1b2c4d-0018-0018-0018-000000000002
+        summarizeBy: none
+        sourceColumn: CustomerKey
+
+    column CustomerID
+        dataType: string
+        lineageTag: 3a1b2c4d-0018-0018-0018-000000000003
+        summarizeBy: none
+        sourceColumn: CustomerID
+
+    column CustomerName
+        dataType: string
+        lineageTag: 3a1b2c4d-0018-0018-0018-000000000004
+        summarizeBy: none
+        sourceColumn: CustomerName
+
+    column Country
+        dataType: string
+        lineageTag: 3a1b2c4d-0018-0018-0018-000000000005
+        dataCategory: Country
+        summarizeBy: none
+        sourceColumn: Country
+
+    column Region
+        dataType: string
+        lineageTag: 3a1b2c4d-0018-0018-0018-000000000006
+        summarizeBy: none
+        sourceColumn: Region
+
+    column City
+        dataType: string
+        lineageTag: 3a1b2c4d-0018-0018-0018-000000000007
+        dataCategory: City
+        summarizeBy: none
+        sourceColumn: City
+
+    column CustomerGroup
+        dataType: string
+        lineageTag: 3a1b2c4d-0018-0018-0018-000000000008
+        summarizeBy: none
+        sourceColumn: CustomerGroup
+
+    column Division
+        dataType: string
+        lineageTag: 3a1b2c4d-0018-0018-0018-000000000009
+        summarizeBy: none
+        sourceColumn: Division
+
+    column CustomerTier
+        dataType: string
+        lineageTag: 3a1b2c4d-0018-0018-0018-000000000010
+        summarizeBy: none
+        sourceColumn: CustomerTier
+
+    partition 'dim_customer-DL' = entity
+        mode: directLake
+        source
+            entityName: dim_customer
+            schemaName: dbo
+            expressionSource: DatabaseQuery
+
+table dim_material
+    lineageTag: 3a1b2c4d-0019-0019-0019-000000000001
+
+    column MaterialKey
+        dataType: int64
+        lineageTag: 3a1b2c4d-0019-0019-0019-000000000002
+        summarizeBy: none
+        sourceColumn: MaterialKey
+
+    column MaterialID
+        dataType: string
+        lineageTag: 3a1b2c4d-0019-0019-0019-000000000003
+        summarizeBy: none
+        sourceColumn: MaterialID
+
+    column MaterialDesc
+        dataType: string
+        lineageTag: 3a1b2c4d-0019-0019-0019-000000000004
+        summarizeBy: none
+        sourceColumn: MaterialDesc
+
+    column MaterialGroup
+        dataType: string
+        lineageTag: 3a1b2c4d-0019-0019-0019-000000000005
+        summarizeBy: none
+        sourceColumn: MaterialGroup
+
+    column BaseUoM
+        dataType: string
+        lineageTag: 3a1b2c4d-0019-0019-0019-000000000006
+        summarizeBy: none
+        sourceColumn: BaseUoM
+
+    column Division
+        dataType: string
+        lineageTag: 3a1b2c4d-0019-0019-0019-000000000007
+        summarizeBy: none
+        sourceColumn: Division
+
+    column CommissionGroup
+        dataType: string
+        lineageTag: 3a1b2c4d-0019-0019-0019-000000000008
+        summarizeBy: none
+        sourceColumn: CommissionGroup
+
+    column StandardCost
+        dataType: double
+        lineageTag: 3a1b2c4d-0019-0019-0019-000000000009
+        summarizeBy: none
+        sourceColumn: StandardCost
+        formatString: $#,0.00
+
+    column Status
+        dataType: string
+        lineageTag: 3a1b2c4d-0019-0019-0019-000000000010
+        summarizeBy: none
+        sourceColumn: Status
+
+    partition 'dim_material-DL' = entity
+        mode: directLake
+        source
+            entityName: dim_material
+            schemaName: dbo
+            expressionSource: DatabaseQuery
+
+table dim_plant
+    lineageTag: 3a1b2c4d-0020-0020-0020-000000000001
+
+    column PlantKey
+        dataType: int64
+        lineageTag: 3a1b2c4d-0020-0020-0020-000000000002
+        summarizeBy: none
+        sourceColumn: PlantKey
+
+    column Plant
+        dataType: string
+        lineageTag: 3a1b2c4d-0020-0020-0020-000000000003
+        summarizeBy: none
+        sourceColumn: Plant
+
+    column PlantDesc
+        dataType: string
+        lineageTag: 3a1b2c4d-0020-0020-0020-000000000004
+        summarizeBy: none
+        sourceColumn: PlantDesc
+
+    column Country
+        dataType: string
+        lineageTag: 3a1b2c4d-0020-0020-0020-000000000005
+        dataCategory: Country
+        summarizeBy: none
+        sourceColumn: Country
+
+    column Region
+        dataType: string
+        lineageTag: 3a1b2c4d-0020-0020-0020-000000000006
+        summarizeBy: none
+        sourceColumn: Region
+
+    partition 'dim_plant-DL' = entity
+        mode: directLake
+        source
+            entityName: dim_plant
+            schemaName: dbo
+            expressionSource: DatabaseQuery
+
+table dim_reference_txn
+    lineageTag: 3a1b2c4d-0021-0021-0021-000000000001
+
+    column RefTxnKey
+        dataType: int64
+        lineageTag: 3a1b2c4d-0021-0021-0021-000000000002
+        summarizeBy: none
+        sourceColumn: RefTxnKey
+
+    column RefTxn
+        dataType: string
+        lineageTag: 3a1b2c4d-0021-0021-0021-000000000003
+        summarizeBy: none
+        sourceColumn: RefTxn
+
+    column RefTxnDesc
+        dataType: string
+        lineageTag: 3a1b2c4d-0021-0021-0021-000000000004
+        summarizeBy: none
+        sourceColumn: RefTxnDesc
+
+    partition 'dim_reference_txn-DL' = entity
+        mode: directLake
+        source
+            entityName: dim_reference_txn
+            schemaName: dbo
+            expressionSource: DatabaseQuery
+
+table dim_reference_doc
+    lineageTag: 3a1b2c4d-0022-0022-0022-000000000001
+
+    column RefDocKey
+        dataType: int64
+        lineageTag: 3a1b2c4d-0022-0022-0022-000000000002
+        summarizeBy: none
+        sourceColumn: RefDocKey
+
+    column RefDoc
+        dataType: string
+        lineageTag: 3a1b2c4d-0022-0022-0022-000000000003
+        summarizeBy: none
+        sourceColumn: RefDoc
+
+    column RefDocDesc
+        dataType: string
+        lineageTag: 3a1b2c4d-0022-0022-0022-000000000004
+        summarizeBy: none
+        sourceColumn: RefDocDesc
+
+    partition 'dim_reference_doc-DL' = entity
+        mode: directLake
+        source
+            entityName: dim_reference_doc
+            schemaName: dbo
+            expressionSource: DatabaseQuery
+
+table dim_account_assignment
+    lineageTag: 3a1b2c4d-0023-0023-0023-000000000001
+
+    column AccountAssignKey
+        dataType: int64
+        lineageTag: 3a1b2c4d-0023-0023-0023-000000000002
+        summarizeBy: none
+        sourceColumn: AccountAssignKey
+
+    column AssignGroup
+        dataType: string
+        lineageTag: 3a1b2c4d-0023-0023-0023-000000000003
+        summarizeBy: none
+        sourceColumn: AssignGroup
+
+    column AssignGroupDesc
+        dataType: string
+        lineageTag: 3a1b2c4d-0023-0023-0023-000000000004
+        summarizeBy: none
+        sourceColumn: AssignGroupDesc
+
+    column AssignGroupDescLong
+        dataType: string
+        lineageTag: 3a1b2c4d-0023-0023-0023-000000000005
+        summarizeBy: none
+        sourceColumn: AssignGroupDescLong
+
+    partition 'dim_account_assignment-DL' = entity
+        mode: directLake
+        source
+            entityName: dim_account_assignment
+            schemaName: dbo
+            expressionSource: DatabaseQuery

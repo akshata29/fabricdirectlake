@@ -1,0 +1,146 @@
+table fact_copa_sales_monthly_agg
+    lineageTag: 3a1b2c4d-0002-0002-0002-000000000001
+
+    column MonthEndDateKey
+        dataType: int64
+        lineageTag: 3a1b2c4d-0002-0002-0002-000000000002
+        summarizeBy: none
+        sourceColumn: MonthEndDateKey
+
+    column FiscalYearPeriod
+        dataType: int64
+        lineageTag: 3a1b2c4d-0002-0002-0002-000000000003
+        summarizeBy: none
+        sourceColumn: FiscalYearPeriod
+
+    column CompanyCodeKey
+        dataType: int64
+        lineageTag: 3a1b2c4d-0002-0002-0002-000000000004
+        summarizeBy: none
+        sourceColumn: CompanyCodeKey
+
+    column ProfitCenterKey
+        dataType: int64
+        lineageTag: 3a1b2c4d-0002-0002-0002-000000000005
+        summarizeBy: none
+        sourceColumn: ProfitCenterKey
+
+    column SalesOrgKey
+        dataType: int64
+        lineageTag: 3a1b2c4d-0002-0002-0002-000000000006
+        summarizeBy: none
+        sourceColumn: SalesOrgKey
+
+    column DivisionKey
+        dataType: int64
+        lineageTag: 3a1b2c4d-0002-0002-0002-000000000007
+        summarizeBy: none
+        sourceColumn: DivisionKey
+
+    column CurrencyTypeKey
+        dataType: int64
+        lineageTag: 3a1b2c4d-0002-0002-0002-000000000008
+        summarizeBy: none
+        sourceColumn: CurrencyTypeKey
+
+    column RecordTypeKey
+        dataType: int64
+        lineageTag: 3a1b2c4d-0002-0002-0002-000000000009
+        summarizeBy: none
+        sourceColumn: RecordTypeKey
+
+    column ValueTypeKey
+        dataType: int64
+        lineageTag: 3a1b2c4d-0002-0002-0002-000000000010
+        summarizeBy: none
+        sourceColumn: ValueTypeKey
+
+    column CustomerKey
+        dataType: int64
+        lineageTag: 3a1b2c4d-0002-0002-0002-000000000011
+        summarizeBy: none
+        sourceColumn: CustomerKey
+
+    column MaterialKey
+        dataType: int64
+        lineageTag: 3a1b2c4d-0002-0002-0002-000000000012
+        summarizeBy: none
+        sourceColumn: MaterialKey
+
+    column PlantKey
+        dataType: int64
+        lineageTag: 3a1b2c4d-0002-0002-0002-000000000013
+        summarizeBy: none
+        sourceColumn: PlantKey
+
+    column Revenue
+        dataType: double
+        lineageTag: 3a1b2c4d-0002-0002-0002-000000000014
+        summarizeBy: sum
+        sourceColumn: Revenue
+        formatString: $#,0.00;(\$#,0.00);\$#,0.00
+
+    column COGS
+        dataType: double
+        lineageTag: 3a1b2c4d-0002-0002-0002-000000000015
+        summarizeBy: sum
+        sourceColumn: COGS
+        formatString: $#,0.00;(\$#,0.00);\$#,0.00
+
+    column Discount
+        dataType: double
+        lineageTag: 3a1b2c4d-0002-0002-0002-000000000016
+        summarizeBy: sum
+        sourceColumn: Discount
+        formatString: $#,0.00;(\$#,0.00);\$#,0.00
+
+    column GrossProfit
+        dataType: double
+        lineageTag: 3a1b2c4d-0002-0002-0002-000000000017
+        summarizeBy: sum
+        sourceColumn: GrossProfit
+        formatString: $#,0.00;(\$#,0.00);\$#,0.00
+
+    column NetRevenue
+        dataType: double
+        lineageTag: 3a1b2c4d-0002-0002-0002-000000000018
+        summarizeBy: sum
+        sourceColumn: NetRevenue
+        formatString: $#,0.00;(\$#,0.00);\$#,0.00
+
+    column Surcharge
+        dataType: double
+        lineageTag: 3a1b2c4d-0002-0002-0002-000000000019
+        summarizeBy: sum
+        sourceColumn: Surcharge
+        formatString: $#,0.00;(\$#,0.00);\$#,0.00
+
+    column Variance
+        dataType: double
+        lineageTag: 3a1b2c4d-0002-0002-0002-000000000020
+        summarizeBy: sum
+        sourceColumn: Variance
+        formatString: $#,0.00;(\$#,0.00);\$#,0.00
+
+    column Quantity
+        dataType: double
+        lineageTag: 3a1b2c4d-0002-0002-0002-000000000021
+        summarizeBy: sum
+        sourceColumn: Quantity
+        formatString: #,0.000
+
+    column TransactionCount
+        dataType: int64
+        lineageTag: 3a1b2c4d-0002-0002-0002-000000000022
+        summarizeBy: none
+        sourceColumn: TransactionCount
+        formatString: #,0
+
+    partition 'fact_copa_sales_monthly_agg-DL' = entity
+        mode: directLake
+        source
+            entityName: fact_copa_sales_monthly_agg
+            schemaName: dbo
+            expressionSource: DatabaseQuery
+
+    annotation PBI_Id = 3a1b2c4d-0002-0002-0002-FFFFFFFFFFFF

@@ -1,0 +1,113 @@
+table dim_fiscal_calendar
+    lineageTag: 3a1b2c4d-0001-0001-0001-000000000001
+    isDateTable: true
+
+    column DateKey
+        dataType: int64
+        lineageTag: 3a1b2c4d-0001-0001-0001-000000000002
+        summarizeBy: none
+        sourceColumn: DateKey
+        annotation SummarizationSetBy = Automatic
+
+    column Date
+        dataType: dateTime
+        formatString: Short Date
+        lineageTag: 3a1b2c4d-0001-0001-0001-000000000003
+        summarizeBy: none
+        sourceColumn: Date
+        annotation SummarizationSetBy = Automatic
+
+    column FiscalYear
+        dataType: int64
+        lineageTag: 3a1b2c4d-0001-0001-0001-000000000004
+        summarizeBy: none
+        sourceColumn: FiscalYear
+
+    column FiscalQuarter
+        dataType: int64
+        lineageTag: 3a1b2c4d-0001-0001-0001-000000000005
+        summarizeBy: none
+        sourceColumn: FiscalQuarter
+
+    column FiscalPeriod
+        dataType: int64
+        lineageTag: 3a1b2c4d-0001-0001-0001-000000000006
+        summarizeBy: none
+        sourceColumn: FiscalPeriod
+
+    column FiscalYearPeriod
+        dataType: int64
+        lineageTag: 3a1b2c4d-0001-0001-0001-000000000007
+        summarizeBy: none
+        sourceColumn: FiscalYearPeriod
+
+    column CalendarYear
+        dataType: int64
+        lineageTag: 3a1b2c4d-0001-0001-0001-000000000008
+        summarizeBy: none
+        sourceColumn: CalendarYear
+
+    column CalendarMonth
+        dataType: int64
+        lineageTag: 3a1b2c4d-0001-0001-0001-000000000009
+        summarizeBy: none
+        sourceColumn: CalendarMonth
+
+    column MonthName
+        dataType: string
+        lineageTag: 3a1b2c4d-0001-0001-0001-000000000010
+        summarizeBy: none
+        sourceColumn: MonthName
+
+    column QuarterName
+        dataType: string
+        lineageTag: 3a1b2c4d-0001-0001-0001-000000000011
+        summarizeBy: none
+        sourceColumn: QuarterName
+
+    column DayOfWeek
+        dataType: string
+        lineageTag: 3a1b2c4d-0001-0001-0001-000000000012
+        summarizeBy: none
+        sourceColumn: DayOfWeek
+
+    column IsWeekend
+        dataType: int64
+        lineageTag: 3a1b2c4d-0001-0001-0001-000000000013
+        summarizeBy: none
+        sourceColumn: IsWeekend
+
+    column IsWorkingDay
+        dataType: int64
+        lineageTag: 3a1b2c4d-0001-0001-0001-000000000014
+        summarizeBy: none
+        sourceColumn: IsWorkingDay
+
+    column WeekNum
+        dataType: int64
+        lineageTag: 3a1b2c4d-0001-0001-0001-000000000015
+        summarizeBy: none
+        sourceColumn: WeekNum
+
+    column MonthEndDateKey
+        dataType: int64
+        lineageTag: 3a1b2c4d-0001-0001-0001-000000000016
+        summarizeBy: none
+        sourceColumn: MonthEndDateKey
+
+    column MonthEndDate
+        dataType: dateTime
+        formatString: Short Date
+        lineageTag: 3a1b2c4d-0001-0001-0001-000000000017
+        summarizeBy: none
+        sourceColumn: MonthEndDate
+
+    partition 'dim_fiscal_calendar-DL' = entity
+        mode: directLake
+        source
+            entityName: dim_fiscal_calendar
+            schemaName: dbo
+            expressionSource: DatabaseQuery
+
+    annotation IsDateTable = TRUE
+    annotation PBI_Id = 3a1b2c4d-0001-0001-0001-FFFFFFFFFFFF

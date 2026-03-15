@@ -1,0 +1,131 @@
+relationship r_cal_to_daily
+    fromColumn: dim_fiscal_calendar.DateKey
+    toColumn: fact_copa_sales_daily.DateKey
+    crossFilteringBehavior: oneDirection
+    isActive: true
+
+relationship r_cal_to_agg
+    fromColumn: dim_fiscal_calendar.MonthEndDateKey
+    toColumn: fact_copa_sales_monthly_agg.MonthEndDateKey
+    crossFilteringBehavior: oneDirection
+    isActive: true
+
+relationship r_cc_to_daily
+    fromColumn: dim_company_code.CompanyCodeKey
+    toColumn: fact_copa_sales_daily.CompanyCodeKey
+    crossFilteringBehavior: oneDirection
+
+relationship r_cc_to_agg
+    fromColumn: dim_company_code.CompanyCodeKey
+    toColumn: fact_copa_sales_monthly_agg.CompanyCodeKey
+    crossFilteringBehavior: oneDirection
+
+relationship r_pc_to_daily
+    fromColumn: dim_profit_center.ProfitCenterKey
+    toColumn: fact_copa_sales_daily.ProfitCenterKey
+    crossFilteringBehavior: oneDirection
+
+relationship r_pc_to_agg
+    fromColumn: dim_profit_center.ProfitCenterKey
+    toColumn: fact_copa_sales_monthly_agg.ProfitCenterKey
+    crossFilteringBehavior: oneDirection
+
+relationship r_so_to_daily
+    fromColumn: dim_sales_org.SalesOrgKey
+    toColumn: fact_copa_sales_daily.SalesOrgKey
+    crossFilteringBehavior: oneDirection
+
+relationship r_so_to_agg
+    fromColumn: dim_sales_org.SalesOrgKey
+    toColumn: fact_copa_sales_monthly_agg.SalesOrgKey
+    crossFilteringBehavior: oneDirection
+
+relationship r_div_to_daily
+    fromColumn: dim_division.DivisionKey
+    toColumn: fact_copa_sales_daily.DivisionKey
+    crossFilteringBehavior: oneDirection
+
+relationship r_div_to_agg
+    fromColumn: dim_division.DivisionKey
+    toColumn: fact_copa_sales_monthly_agg.DivisionKey
+    crossFilteringBehavior: oneDirection
+
+relationship r_cur_to_daily
+    fromColumn: dim_currency_type.CurrencyTypeKey
+    toColumn: fact_copa_sales_daily.CurrencyTypeKey
+    crossFilteringBehavior: oneDirection
+
+relationship r_cur_to_agg
+    fromColumn: dim_currency_type.CurrencyTypeKey
+    toColumn: fact_copa_sales_monthly_agg.CurrencyTypeKey
+    crossFilteringBehavior: oneDirection
+
+relationship r_rt_to_daily
+    fromColumn: dim_record_type.RecordTypeKey
+    toColumn: fact_copa_sales_daily.RecordTypeKey
+    crossFilteringBehavior: oneDirection
+
+relationship r_rt_to_agg
+    fromColumn: dim_record_type.RecordTypeKey
+    toColumn: fact_copa_sales_monthly_agg.RecordTypeKey
+    crossFilteringBehavior: oneDirection
+
+relationship r_vt_to_daily
+    fromColumn: dim_value_type.ValueTypeKey
+    toColumn: fact_copa_sales_daily.ValueTypeKey
+    crossFilteringBehavior: oneDirection
+
+relationship r_vt_to_agg
+    fromColumn: dim_value_type.ValueTypeKey
+    toColumn: fact_copa_sales_monthly_agg.ValueTypeKey
+    crossFilteringBehavior: oneDirection
+
+relationship r_bt_to_daily
+    fromColumn: dim_billing_type.BillingTypeKey
+    toColumn: fact_copa_sales_daily.BillingTypeKey
+    crossFilteringBehavior: oneDirection
+
+relationship r_cust_to_daily
+    fromColumn: dim_customer.CustomerKey
+    toColumn: fact_copa_sales_daily.CustomerKey
+    crossFilteringBehavior: oneDirection
+
+relationship r_cust_to_agg
+    fromColumn: dim_customer.CustomerKey
+    toColumn: fact_copa_sales_monthly_agg.CustomerKey
+    crossFilteringBehavior: oneDirection
+
+relationship r_mat_to_daily
+    fromColumn: dim_material.MaterialKey
+    toColumn: fact_copa_sales_daily.MaterialKey
+    crossFilteringBehavior: oneDirection
+
+relationship r_mat_to_agg
+    fromColumn: dim_material.MaterialKey
+    toColumn: fact_copa_sales_monthly_agg.MaterialKey
+    crossFilteringBehavior: oneDirection
+
+relationship r_plant_to_daily
+    fromColumn: dim_plant.PlantKey
+    toColumn: fact_copa_sales_daily.PlantKey
+    crossFilteringBehavior: oneDirection
+
+relationship r_plant_to_agg
+    fromColumn: dim_plant.PlantKey
+    toColumn: fact_copa_sales_monthly_agg.PlantKey
+    crossFilteringBehavior: oneDirection
+
+relationship r_rtxn_to_daily
+    fromColumn: dim_reference_txn.RefTxnKey
+    toColumn: fact_copa_sales_daily.RefTxnKey
+    crossFilteringBehavior: oneDirection
+
+relationship r_rdoc_to_daily
+    fromColumn: dim_reference_doc.RefDocKey
+    toColumn: fact_copa_sales_daily.RefDocKey
+    crossFilteringBehavior: oneDirection
+
+relationship r_aa_to_daily
+    fromColumn: dim_account_assignment.AccountAssignKey
+    toColumn: fact_copa_sales_daily.AccountAssignKey
+    crossFilteringBehavior: oneDirection

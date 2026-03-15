@@ -1,0 +1,119 @@
+table SLS_Measure1
+    lineageTag: 3a1b2c4d-0030-0030-0030-000000000001
+
+    column SLS_Measure1
+        dataType: string
+        lineageTag: 3a1b2c4d-0030-0030-0030-000000000002
+        summarizeBy: none
+        sourceColumn: SLS_Measure1
+        annotation PBI_ChangedProperties = ["DataCategory"]
+
+    column SLS_Measure1_Order
+        dataType: int64
+        lineageTag: 3a1b2c4d-0030-0030-0030-000000000003
+        summarizeBy: none
+        sourceColumn: SLS_Measure1_Order
+
+    column SLS_Measure1_Fields
+        dataType: string
+        lineageTag: 3a1b2c4d-0030-0030-0030-000000000004
+        summarizeBy: none
+        sourceColumn: SLS_Measure1_Fields
+        annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+    partition 'SLS_Measure1-Field' = calculated
+        mode: import
+        source =
+            DATATABLE(
+                "SLS_Measure1", STRING,
+                "SLS_Measure1_Fields", STRING,
+                "SLS_Measure1_Order", INTEGER,
+                {
+                    {"Revenue YTD",           "[Revenue YTD]",           1},
+                    {"Revenue PY YTD",        "[Revenue PY YTD]",        2},
+                    {"Gross Profit YTD",      "[Gross Profit YTD]",      3},
+                    {"Gross Profit % YTD",    "[Gross Profit % YTD]",    4},
+                    {"Net Revenue YTD",       "[Net Revenue YTD]",       5},
+                    {"COGS YTD",              "[COGS YTD]",              6},
+                    {"Discount YTD",          "[Discount YTD]",          7},
+                    {"Quantity YTD",          "[Quantity YTD]",          8},
+                    {"Revenue MTD",           "[Revenue MTD]",           9},
+                    {"Revenue vs PY",         "[Revenue vs PY %]",       10}
+                }
+            )
+
+    annotation PBI_ResultType = {"type":"table"}
+    annotation PBI_NavigationStepName = Navigator
+
+table SLS_Measure2
+    lineageTag: 3a1b2c4d-0031-0031-0031-000000000001
+
+    column SLS_Measure2
+        dataType: string
+        lineageTag: 3a1b2c4d-0031-0031-0031-000000000002
+        summarizeBy: none
+        sourceColumn: SLS_Measure2
+
+    column SLS_Measure2_Order
+        dataType: int64
+        lineageTag: 3a1b2c4d-0031-0031-0031-000000000003
+        summarizeBy: none
+        sourceColumn: SLS_Measure2_Order
+
+    column SLS_Measure2_Fields
+        dataType: string
+        lineageTag: 3a1b2c4d-0031-0031-0031-000000000004
+        summarizeBy: none
+        sourceColumn: SLS_Measure2_Fields
+
+    partition 'SLS_Measure2-Field' = calculated
+        mode: import
+        source =
+            DATATABLE(
+                "SLS_Measure2", STRING,
+                "SLS_Measure2_Fields", STRING,
+                "SLS_Measure2_Order", INTEGER,
+                {
+                    {"Revenue",         "[Revenue Total]",       1},
+                    {"Gross Profit",    "[Gross Profit Total]",  2},
+                    {"COGS",            "[COGS Total]",          3},
+                    {"Net Revenue",     "[Net Revenue Total]",   4},
+                    {"Discount",        "[Discount Total]",      5},
+                    {"Quantity",        "[Quantity Total]",      6},
+                    {"Variance",        "[Variance Total]",      7},
+                    {"Surcharge",       "[Surcharge Total]",     8}
+                }
+            )
+
+    annotation PBI_ResultType = {"type":"table"}
+
+table SLS_ParameterCurr
+    lineageTag: 3a1b2c4d-0032-0032-0032-000000000001
+
+    column SLS_ParameterCurr
+        dataType: string
+        lineageTag: 3a1b2c4d-0032-0032-0032-000000000002
+        summarizeBy: none
+        sourceColumn: SLS_ParameterCurr
+
+    column SLS_ParameterCurr_Order
+        dataType: int64
+        lineageTag: 3a1b2c4d-0032-0032-0032-000000000003
+        summarizeBy: none
+        sourceColumn: SLS_ParameterCurr_Order
+
+    partition 'SLS_ParameterCurr-Field' = calculated
+        mode: import
+        source =
+            DATATABLE(
+                "SLS_ParameterCurr", STRING,
+                "SLS_ParameterCurr_Order", INTEGER,
+                {
+                    {"All Currencies",          1},
+                    {"Company Code Currency",   2},
+                    {"Transaction Currency",    3},
+                    {"Group Currency",          4}
+                }
+            )
+
+    annotation PBI_ResultType = {"type":"table"}

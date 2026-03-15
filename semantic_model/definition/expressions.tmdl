@@ -1,0 +1,6 @@
+expression DatabaseQuery =
+        AzureStorage.DataLake("https://onelake.dfs.fabric.microsoft.com/__WORKSPACE_ID__/__LAKEHOUSE_ID__")
+    kind: M
+    annotation IsParameterQuery = true
+    annotation NavigationStepName = Navigator
+    annotation IsParameterQueryRequired = true

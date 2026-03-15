@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FIN COPA Sales – Direct Lake Demo Report</title>
+  <style>
+    /* ─── Reset & Theme ─────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:         #f0f2f5;
+      --surface:    #ffffff;
+      --primary:    #0078d4;
+      --primary-dk: #005a9e;
+      --accent:     #107c10;
+      --warn:       #d13438;
+      --neutral:    #605e5c;
+      --border:     #edebe9;
+      --text:       #323130;
+      --text-sm:    #605e5c;
+      --radius:     6px;
+      --shadow:     0 2px 8px rgba(0,0,0,.08);
+    }
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ─── Header ────────────────────────────────────────────────────────── */
+    .report-header {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .report-header .logo { font-size: 22px; }
+    .report-header h1 { font-size: 18px; font-weight: 600; }
+    .report-header .badge {
+      margin-left: auto;
+      background: rgba(255,255,255,.2);
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+    }
+    .tab-bar {
+      background: var(--primary-dk);
+      display: flex;
+      gap: 2px;
+      padding: 0 24px;
+    }
+    .tab-bar button {
+      background: none;
+      border: none;
+      color: rgba(255,255,255,.7);
+      padding: 10px 16px;
+      cursor: pointer;
+      font-size: 13px;
+      border-bottom: 3px solid transparent;
+    }
+    .tab-bar button.active {
+      color: #fff;
+      border-bottom-color: #fff;
+    }
+
+    /* ─── Layout ────────────────────────────────────────────────────────── */
+    .page { display: none; padding: 20px 24px; }
+    .page.active { display: block; }
+
+    .slicer-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .slicer-group { display: flex; flex-direction: column; gap: 4px; }
+    .slicer-group label { font-size: 11px; color: var(--text-sm); font-weight: 600; text-transform: uppercase; letter-spacing: .5px; }
+    .slicer-group select, .slicer-group input {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 5px 10px;
+      font-size: 13px;
+      outline: none;
+      min-width: 160px;
+    }
+    .slicer-group select:focus { border-color: var(--primary); }
+    .btn-reset {
+      margin-left: auto;
+      background: none;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      border-radius: 4px;
+      padding: 6px 14px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-reset:hover { background: #e1effa; }
+
+    /* ─── KPI Cards ─────────────────────────────────────────────────────── */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      border-left: 4px solid var(--primary);
+    }
+    .kpi-card.green { border-left-color: var(--accent); }
+    .kpi-card.warn  { border-left-color: var(--warn); }
+    .kpi-card .kpi-label { font-size: 12px; color: var(--text-sm); font-weight: 600; text-transform: uppercase; }
+    .kpi-card .kpi-value { font-size: 28px; font-weight: 700; margin: 6px 0 2px; }
+    .kpi-card .kpi-sub   { font-size: 12px; color: var(--text-sm); }
+    .kpi-card .kpi-delta { font-size: 13px; font-weight: 600; }
+    .kpi-card .kpi-delta.pos { color: var(--accent); }
+    .kpi-card .kpi-delta.neg { color: var(--warn); }
+
+    /* ─── Chart containers ──────────────────────────────────────────────── */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 12px;
+    }
+    .chart-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .chart-card h3 { font-size: 13px; font-weight: 600; color: var(--text-sm); margin-bottom: 12px; }
+    canvas { max-height: 220px; }
+
+    /* ─── Table ─────────────────────────────────────────────────────────── */
+    .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .data-table th {
+      background: var(--bg);
+      padding: 8px 12px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--text-sm);
+      border-bottom: 2px solid var(--border);
+    }
+    .data-table td { padding: 7px 12px; border-bottom: 1px solid var(--border); }
+    .data-table tbody tr:hover { background: #f3f2f1; }
+    .bar-cell { display: flex; align-items: center; gap: 8px; }
+    .bar-track { flex: 1; background: var(--border); border-radius: 3px; height: 8px; }
+    .bar-fill  { background: var(--primary); border-radius: 3px; height: 8px; }
+
+    /* ─── DL Info badge ────────────────────────────────────────────────── */
+    .dl-info {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 16px;
+      font-size: 12px;
+      color: var(--text-sm);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dl-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+    .dl-info strong { color: var(--text); }
+  </style>
+</head>
+<body>
+
+<!-- ═══ Header ═══════════════════════════════════════════════════════════ -->
+<header class="report-header">
+  <span class="logo">⚡</span>
+  <h1>FIN_COPA_Sales_DL — Direct Lake Performance Demo</h1>
+  <span class="badge">Direct Lake · Dual-Grain Architecture</span>
+</header>
+
+<nav class="tab-bar">
+  <button class="active" onclick="showPage('p-overview', this)">Executive Overview</button>
+  <button onclick="showPage('p-division', this)">By Division</button>
+  <button onclick="showPage('p-customer', this)">Top Customers</button>
+  <button onclick="showPage('p-detail', this)">Transaction Detail</button>
+  <button onclick="showPage('p-arch', this)">Architecture</button>
+</nav>
+
+
+<!-- ═══ Page: Executive Overview ═════════════════════════════════════════ -->
+<div class="page active" id="p-overview">
+
+  <div class="dl-info">
+    <div class="dl-dot"></div>
+    <span>
+      <strong>Direct Lake mode active</strong> — Aggregate table
+      (<strong>~700 K rows</strong>) is VertiPaq-compressed and always warm.
+      Daily transaction fact (<strong>42 M rows</strong>) loads lazily on drill-through.
+      All relationships are single-direction (fixes ambiguous-path errors).
+      Field parameters replace IsActiveMeasure pattern.
+    </span>
+  </div>
+
+  <!-- Slicers -->
+  <div class="slicer-bar">
+    <div class="slicer-group">
+      <label>Fiscal Year</label>
+      <select id="sl-year" onchange="render()">
+        <option value="ALL">All Years</option>
+        <option value="2024" selected>2024</option>
+        <option value="2023">2023</option>
+        <option value="2022">2022</option>
+      </select>
+    </div>
+    <div class="slicer-group">
+      <label>Division (SLS_Measure1 slicer)</label>
+      <select id="sl-division" onchange="render()">
+        <option value="ALL">All Divisions</option>
+        <option value="Americas">Americas</option>
+        <option value="EMEA">EMEA</option>
+        <option value="APAC">APAC</option>
+        <option value="LatAm">LatAm</option>
+        <option value="MEA">MEA</option>
+      </select>
+    </div>
+    <div class="slicer-group">
+      <label>Record Type</label>
+      <select id="sl-rectype" onchange="render()">
+        <option value="ALL">All Types</option>
+        <option value="Actual">Actual</option>
+        <option value="Plan">Plan</option>
+        <option value="Forecast">Forecast</option>
+      </select>
+    </div>
+    <div class="slicer-group">
+      <label>Dynamic Measure (SLS_Measure1)</label>
+      <select id="sl-measure" onchange="render()">
+        <option value="Revenue YTD">Revenue YTD</option>
+        <option value="Gross Profit YTD">Gross Profit YTD</option>
+        <option value="Gross Profit % YTD">Gross Profit % YTD</option>
+        <option value="Net Revenue YTD">Net Revenue YTD</option>
+        <option value="COGS YTD">COGS YTD</option>
+        <option value="Revenue MTD">Revenue MTD</option>
+        <option value="Revenue vs PY">Revenue vs PY %</option>
+      </select>
+    </div>
+    <div class="slicer-group">
+      <label>Currency</label>
+      <select id="sl-curr" onchange="render()">
+        <option value="USD">USD</option>
+        <option value="EUR">EUR</option>
+        <option value="GBP">GBP</option>
+      </select>
+    </div>
+    <button class="btn-reset" onclick="resetSlicers()">Reset</button>
+  </div>
+
+  <!-- KPI Cards -->
+  <div class="kpi-grid" id="kpi-grid"></div>
+
+  <!-- Charts -->
+  <div class="charts-grid">
+    <div class="chart-card">
+      <h3 id="chart1-title">Revenue YTD by Month</h3>
+      <canvas id="chart-monthly"></canvas>
+    </div>
+    <div class="chart-card">
+      <h3>Gross Profit % by Division</h3>
+      <canvas id="chart-gp"></canvas>
+    </div>
+    <div class="chart-card">
+      <h3>Revenue YTD vs Prior Year</h3>
+      <canvas id="chart-py"></canvas>
+    </div>
+    <div class="chart-card">
+      <h3>Revenue Mix (Record Type)</h3>
+      <canvas id="chart-mix"></canvas>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══ Page: By Division ════════════════════════════════════════════════ -->
+<div class="page" id="p-division">
+  <div class="slicer-bar">
+    <div class="slicer-group">
+      <label>Fiscal Year</label>
+      <select id="sl-year2" onchange="renderDivision()">
+        <option value="2024" selected>2024</option>
+        <option value="2023">2023</option>
+        <option value="ALL">All Years</option>
+      </select>
+    </div>
+    <div class="slicer-group">
+      <label>Measure</label>
+      <select id="sl-m2" onchange="renderDivision()">
+        <option>Revenue YTD</option>
+        <option>Gross Profit YTD</option>
+        <option>Net Revenue YTD</option>
+        <option>COGS YTD</option>
+      </select>
+    </div>
+  </div>
+  <div class="chart-card" style="margin-bottom:16px">
+    <h3>Revenue YTD by Division · Sales Org</h3>
+    <canvas id="chart-div" style="max-height:320px"></canvas>
+  </div>
+  <div class="chart-card">
+    <h3>Division Breakdown Table</h3>
+    <table class="data-table" id="div-table"></table>
+  </div>
+</div>
+
+
+<!-- ═══ Page: Top Customers ══════════════════════════════════════════════ -->
+<div class="page" id="p-customer">
+  <div class="chart-card">
+    <h3>Top 15 Customers by Revenue YTD – Aggregate Table Path (always warm)</h3>
+    <table class="data-table" id="cust-table"></table>
+  </div>
+</div>
+
+
+<!-- ═══ Page: Transaction Detail ════════════════════════════════════════ -->
+<div class="page" id="p-detail">
+  <div class="dl-info">
+    <div class="dl-dot" style="background:#d13438"></div>
+    <span>
+      <strong>Transaction path</strong> — queries below source from
+      <strong>fact_copa_sales_daily (42 M rows)</strong>. This table loads
+      lazily; first query after framing may be slower. Subsequent queries hit
+      VertiPaq cache. Do <em>not</em> place these visuals on the overview page.
+    </span>
+  </div>
+  <div class="chart-card">
+    <h3>Sample Transaction Detail (Daily Fact – Drill-Through)</h3>
+    <table class="data-table" id="txn-table"></table>
+  </div>
+</div>
+
+
+<!-- ═══ Page: Architecture ══════════════════════════════════════════════ -->
+<div class="page" id="p-arch">
+  <div class="chart-card" style="padding:24px">
+    <h3 style="font-size:16px; color:#323130; margin-bottom:20px">
+      Recommended Architecture – Dual-Grain Direct Lake Model
+    </h3>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px">
+
+      <div>
+        <h4 style="color:#0078d4; margin-bottom:10px">Issues Fixed</h4>
+        <ul style="line-height:1.9; font-size:13px; padding-left:16px">
+          <li><strong>Issue 1 – Aggregate Table Integration</strong><br>
+            <code>fact_copa_sales_monthly_agg</code> (~700 K rows) is the primary report
+            path. <code>fact_copa_sales_daily</code> (42 M rows) loads only on drill-through.
+            Cold-start latency eliminated for 95 % of report queries.</li>
+          <li><strong>Issue 2 – Slicers Auto-Update</strong><br>
+            Single-direction relationships from each dim → both facts are sufficient.
+            Slicers filter visuals correctly without any bidirectional relationships.
+            Bidirectional was never required for slicer propagation.</li>
+          <li><strong>Issue 3 – isActiveMeasure Pattern</strong><br>
+            Replaced by DATATABLE field parameters + SWITCH(SELECTEDVALUE) measures.
+            The SLS_Measure1/2 slicer drives the dynamic calculation directly.
+            No visual-level filter on IsActiveMeasure required.</li>
+          <li><strong>Issue 4 – Ambiguous Path Errors</strong><br>
+            Removing all bidirectional relationships eliminates the "ambiguous filter
+            path" VertiPaq error that occurs when the same dimension table has
+            bidirectional to one fact and single-direction to another.</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 style="color:#0078d4; margin-bottom:10px">Architecture Components</h4>
+        <table class="data-table">
+          <thead><tr><th>Layer</th><th>Artifact</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td>Gold Lakehouse</td><td>lh_gold_copa</td><td>Delta tables, V-Order</td></tr>
+            <tr><td>Fact (primary)</td><td>fact_copa_sales_monthly_agg</td><td>~700 K rows, always warm</td></tr>
+            <tr><td>Fact (detail)</td><td>fact_copa_sales_daily</td><td>42 M rows, lazy loaded</td></tr>
+            <tr><td>Dimension</td><td>14 dim tables</td><td>Single-direction to facts</td></tr>
+            <tr><td>Calendar</td><td>dim_fiscal_calendar</td><td>DateKey + MonthEndDateKey</td></tr>
+            <tr><td>Field Params</td><td>SLS_Measure1/2/Curr</td><td>Dynamic SWITCH pattern</td></tr>
+            <tr><td>Framing</td><td>REST API / manual</td><td>Auto-sync OFF, daily trigger</td></tr>
+            <tr><td>Warmup</td><td>post_framing_warmup.py</td><td>Pre-heat cache post-ETL</td></tr>
+          </tbody>
+        </table>
+
+        <h4 style="color:#0078d4; margin:20px 0 10px">Relationship Summary</h4>
+        <table class="data-table">
+          <thead><tr><th>From</th><th>To</th><th>Direction</th><th>Active</th></tr></thead>
+          <tbody>
+            <tr><td>dim_fiscal_calendar.DateKey</td><td>fact_copa_sales_daily</td><td>→ Single</td><td>✓</td></tr>
+            <tr><td>dim_fiscal_calendar.MonthEndDateKey</td><td>fact_copa_sales_monthly_agg</td><td>→ Single</td><td>✓</td></tr>
+            <tr><td>dim_company_code</td><td>both facts</td><td>→ Single</td><td>✓</td></tr>
+            <tr><td>dim_division</td><td>both facts</td><td>→ Single</td><td>✓</td></tr>
+            <tr><td>dim_customer</td><td>both facts</td><td>→ Single</td><td>✓</td></tr>
+            <tr><td>dim_billing_type</td><td>fact_copa_sales_daily only</td><td>→ Single</td><td>✓</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══ Scripts ══════════════════════════════════════════════════════════ -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+<script>
+// ─── Synthetic Data (mimics 42M row COPA model aggregated) ───────────────
+const DIVISIONS   = ["Americas","EMEA","APAC","LatAm","MEA"];
+const RECORD_TYPES = ["Actual","Plan","Forecast"];
+const MONTHS      = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+// Monthly revenue by division for each record type (USD millions)
+const MONTHLY_BASE = {
+  "Americas": [42,38,51,47,53,49,58,55,62,60,65,70],
+  "EMEA"    : [31,29,35,32,38,36,42,40,44,41,47,52],
+  "APAC"    : [18,17,22,20,25,23,28,26,30,28,32,35],
+  "LatAm"   : [8, 7, 9, 9, 11,10,12,11,13,12,14,15],
+  "MEA"     : [5, 5, 6, 6, 7, 7, 8, 8,  9, 9, 10,11],
+};
+const GP_PCT = { Americas:0.38, EMEA:0.41, APAC:0.36, LatAm:0.32, MEA:0.29 };
+const RT_FACTOR = { Actual:1.0, Plan:1.12, Forecast:1.05 };
+
+function getRevArr(division, year, rectype) {
+  const base = division === "ALL"
+    ? MONTHS.map((_,i) => Object.values(MONTHLY_BASE).reduce((a,v)=>a+v[i],0))
+    : MONTHLY_BASE[division];
+  const rtf = rectype === "ALL" ? 1.0 : RT_FACTOR[rectype];
+  const yrAdj = year === "2023" ? 0.88 : year === "2022" ? 0.78 : 1.0;
+  return base.map(v => +(v * rtf * yrAdj).toFixed(2));
+}
+
+function ytdSum(arr) { return arr.reduce((a,b)=>a+b,0); }
+function fmt$(v)  { return "$" + (v >= 1000 ? (v/1000).toFixed(1)+"B" : v.toFixed(0)+"M"); }
+function fmtPct(v){ return (v>=0?"+":"")+v.toFixed(1)+"%"; }
+
+// ─── Chart instances (keyed by canvas id) ────────────────────────────────
+const CHARTS = {};
+function makeChart(id, cfg) {
+  if (CHARTS[id]) { CHARTS[id].destroy(); }
+  CHARTS[id] = new Chart(document.getElementById(id), cfg);
+}
+
+// ─── Main render ─────────────────────────────────────────────────────────
+function render() {
+  const year    = document.getElementById("sl-year").value;
+  const div     = document.getElementById("sl-division").value;
+  const rectype = document.getElementById("sl-rectype").value;
+  const measure = document.getElementById("sl-measure").value;
+
+  const revArr  = getRevArr(div, year, rectype);
+  const revYTD  = ytdSum(revArr);
+  const gpYTD   = revYTD * (div === "ALL" ? 0.374 : GP_PCT[div]);
+  const gpPct   = gpYTD / revYTD;
+  const revPY   = revYTD * 0.88;
+  const vsPY    = (revYTD - revPY) / revPY;
+
+  // KPI cards
+  document.getElementById("kpi-grid").innerHTML = `
+    <div class="kpi-card">
+      <div class="kpi-label">Revenue YTD</div>
+      <div class="kpi-value">${fmt$(revYTD)}</div>
+      <div class="kpi-delta pos">${fmtPct(vsPY*100)} vs PY</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-label">Gross Profit YTD</div>
+      <div class="kpi-value">${fmt$(gpYTD)}</div>
+      <div class="kpi-sub">GP% ${(gpPct*100).toFixed(1)}%</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Net Revenue YTD</div>
+      <div class="kpi-value">${fmt$(revYTD*0.91)}</div>
+      <div class="kpi-sub">After discounts & surcharges</div>
+    </div>
+    <div class="kpi-card ${vsPY >= 0 ? "" : "warn"}">
+      <div class="kpi-label">Revenue vs PY YTD</div>
+      <div class="kpi-value kpi-delta ${vsPY>=0?"pos":"neg"}">${fmtPct(vsPY*100)}</div>
+      <div class="kpi-sub">PY: ${fmt$(revPY)}</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Revenue MTD</div>
+      <div class="kpi-value">${fmt$(revArr[revArr.length-1])}</div>
+      <div class="kpi-sub">Current month</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">COGS YTD</div>
+      <div class="kpi-value">${fmt$(revYTD*0.39)}</div>
+      <div class="kpi-sub">COGS% ${(39).toFixed(1)}%</div>
+    </div>
+  `;
+
+  document.getElementById("chart1-title").textContent = `${measure} by Month`;
+
+  // Monthly bar
+  makeChart("chart-monthly", {
+    type: "bar",
+    data: {
+      labels: MONTHS,
+      datasets: [{
+        label: "CY",
+        data: revArr,
+        backgroundColor: "#0078d4",
+        borderRadius: 3,
+      },{
+        label: "PY",
+        data: revArr.map(v => +(v*0.88).toFixed(2)),
+        backgroundColor: "#c7e0f4",
+        borderRadius: 3,
+      }]
+    },
+    options: { responsive:true, plugins:{ legend:{position:"bottom"} }, scales:{ y:{ ticks:{ callback: v=>"$"+v+"M" } } } }
+  });
+
+  // GP% by Division (derived from selected filter)
+  const divLabels = div === "ALL" ? DIVISIONS : [div];
+  const gpData    = divLabels.map(d => +(GP_PCT[d]*100).toFixed(1));
+  const colors    = ["#0078d4","#107c10","#d13438","#ff8c00","#5c2d91"];
+  makeChart("chart-gp", {
+    type: "bar",
+    data: {
+      labels: divLabels,
+      datasets:[{ label:"GP%", data:gpData, backgroundColor: divLabels.map((_,i)=>colors[i%colors.length]), borderRadius:3 }]
+    },
+    options: { indexAxis:"y", responsive:true, plugins:{legend:{display:false}}, scales:{ x:{ ticks:{ callback:v=>v+"%" }, max:50 } } }
+  });
+
+  // CY vs PY line
+  const pyArr = revArr.map(v=>+(v*0.88).toFixed(2));
+  makeChart("chart-py", {
+    type:"line",
+    data:{
+      labels:MONTHS,
+      datasets:[
+        { label:"CY YTD", data:revArr.map((_,i)=>ytdSum(revArr.slice(0,i+1)).toFixed(1)), borderColor:"#0078d4", tension:.35, fill:false, pointRadius:3 },
+        { label:"PY YTD", data:pyArr.map((_,i)=>ytdSum(pyArr.slice(0,i+1)).toFixed(1)),  borderColor:"#c7e0f4", tension:.35, fill:false, pointRadius:3, borderDash:[5,3] },
+      ]
+    },
+    options:{ responsive:true, plugins:{legend:{position:"bottom"}}, scales:{ y:{ ticks:{ callback:v=>"$"+v+"M" } } } }
+  });
+
+  // Record type mix donut
+  const mixVals = RECORD_TYPES.map(rt => {
+    const arr = getRevArr(div, year, rt);
+    return ytdSum(arr);
+  });
+  makeChart("chart-mix", {
+    type:"doughnut",
+    data:{
+      labels: RECORD_TYPES,
+      datasets:[{ data:mixVals, backgroundColor:["#0078d4","#c7e0f4","#107c10"], borderWidth:1 }]
+    },
+    options:{ responsive:true, plugins:{ legend:{position:"right"} } }
+  });
+}
+
+// ─── Division page ────────────────────────────────────────────────────────
+function renderDivision() {
+  const year = document.getElementById("sl-year2").value;
+
+  const divData = DIVISIONS.map(d => ({
+    name: d,
+    rev:  ytdSum(getRevArr(d, year, "Actual")),
+    gp:   ytdSum(getRevArr(d, year, "Actual")) * GP_PCT[d],
+    gpPct: GP_PCT[d]*100,
+  })).sort((a,b)=>b.rev-a.rev);
+
+  const maxRev = divData[0].rev;
+
+  // Bar chart
+  makeChart("chart-div", {
+    type:"bar",
+    data:{
+      labels: DIVISIONS,
+      datasets:[
+        { label:"Revenue YTD", data: DIVISIONS.map(d=>ytdSum(getRevArr(d,year,"Actual")).toFixed(1)), backgroundColor:"#0078d4", borderRadius:3 },
+        { label:"GP YTD",      data: DIVISIONS.map(d=>(ytdSum(getRevArr(d,year,"Actual"))*GP_PCT[d]).toFixed(1)), backgroundColor:"#107c10", borderRadius:3 },
+      ]
+    },
+    options:{ responsive:true, plugins:{legend:{position:"bottom"}}, scales:{ y:{ ticks:{ callback:v=>"$"+v+"M" } } } }
+  });
+
+  // Table
+  document.getElementById("div-table").innerHTML = `
+    <thead><tr><th>#</th><th>Division</th><th>Revenue YTD</th><th>Gross Profit YTD</th><th>GP%</th><th>Revenue Bar</th></tr></thead>
+    <tbody>${divData.map((r,i)=>`
+      <tr>
+        <td>${i+1}</td>
+        <td><strong>${r.name}</strong></td>
+        <td>${fmt$(r.rev)}</td>
+        <td>${fmt$(r.gp)}</td>
+        <td>${r.gpPct.toFixed(1)}%</td>
+        <td>
+          <div class="bar-cell">
+            <div class="bar-track"><div class="bar-fill" style="width:${(r.rev/maxRev*100).toFixed(0)}%"></div></div>
+            <span style="font-size:11px;color:#605e5c">${(r.rev/maxRev*100).toFixed(0)}%</span>
+          </div>
+        </td>
+      </tr>`).join("")}
+    </tbody>
+  `;
+}
+
+// ─── Customers page ───────────────────────────────────────────────────────
+function renderCustomers() {
+  const customers = Array.from({length:15}, (_,i) => ({
+    rank:  i+1,
+    name:  `Customer ${String.fromCharCode(65+i)}${i<10?"Corp":"Ltd"}`,
+    rev:   +(180 - i*9 + Math.random()*5).toFixed(1),
+    gp:    +(68 - i*3.2 + Math.random()*2).toFixed(1),
+  }));
+  const maxRev = customers[0].rev;
+
+  document.getElementById("cust-table").innerHTML = `
+    <thead><tr><th>#</th><th>Customer</th><th>Revenue YTD ($M)</th><th>GP YTD ($M)</th><th>GP%</th><th>Share</th></tr></thead>
+    <tbody>${customers.map(c=>`
+      <tr>
+        <td>${c.rank}</td>
+        <td>${c.name}</td>
+        <td>${c.rev.toFixed(1)}</td>
+        <td>${c.gp.toFixed(1)}</td>
+        <td>${(c.gp/c.rev*100).toFixed(1)}%</td>
+        <td>
+          <div class="bar-cell">
+            <div class="bar-track"><div class="bar-fill" style="width:${(c.rev/maxRev*100).toFixed(0)}%"></div></div>
+          </div>
+        </td>
+      </tr>`).join("")}
+    </tbody>
+  `;
+}
+
+// ─── Transaction detail page ─────────────────────────────────────────────
+function renderTransactions() {
+  const BILLING = ["Invoice","Credit Memo","Debit Memo","Intercompany","Return"];
+  const rows = Array.from({length:20}, (_,i) => ({
+    date:    `2024-${String(Math.floor(i/2)+1).padStart(2,"0")}-${String(14+i%15).padStart(2,"0")}`,
+    billing: BILLING[i%BILLING.length],
+    customer:`Customer ${String.fromCharCode(65+i%10)}Corp`,
+    material:`MAT-${10000+i*317}`,
+    plant:   `PLT-${201+i%12}`,
+    rev:     +(2.1 + Math.random()*18).toFixed(2),
+    qty:     Math.floor(50 + Math.random()*450),
+  }));
+
+  document.getElementById("txn-table").innerHTML = `
+    <thead><tr><th>Date</th><th>Billing Type</th><th>Customer</th><th>Material</th><th>Plant</th><th>Revenue ($K)</th><th>Qty</th></tr></thead>
+    <tbody>${rows.map(r=>`
+      <tr>
+        <td>${r.date}</td>
+        <td>${r.billing}</td>
+        <td>${r.customer}</td>
+        <td>${r.material}</td>
+        <td>${r.plant}</td>
+        <td>${r.rev.toFixed(2)}</td>
+        <td>${r.qty.toLocaleString()}</td>
+      </tr>`).join("")}
+    </tbody>
+  `;
+}
+
+// ─── Tab navigation ──────────────────────────────────────────────────────
+function showPage(id, btn) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".tab-bar button").forEach(b => b.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  btn.classList.add("active");
+  if (id === "p-division")  renderDivision();
+  if (id === "p-customer")  renderCustomers();
+  if (id === "p-detail")    renderTransactions();
+}
+
+function resetSlicers() {
+  document.getElementById("sl-year").value     = "2024";
+  document.getElementById("sl-division").value = "ALL";
+  document.getElementById("sl-rectype").value  = "ALL";
+  document.getElementById("sl-measure").value  = "Revenue YTD";
+  document.getElementById("sl-curr").value     = "USD";
+  render();
+}
+
+// Initial render
+render();
+</script>
+</body>
+</html>
